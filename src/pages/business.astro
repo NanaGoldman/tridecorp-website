@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { arms } from '../data/site';
+---
+<Base title="Our Business" description="The three business arms of TRIDE Corporation.">
+  <section class="page-hd"><div class="wrap"><h1>Our business</h1><p>Three arms, each with its own purpose, working toward one long-term direction.</p></div></section>
+  <section class="section"><div class="wrap"><div class="rows">
+    {arms.map(a => <div><h2><a href={a.href}>{a.name}</a></h2><div><p>{a.text}</p><p style="margin-top:1rem"><a class="btn sm" href={a.href}>Read more</a></p></div></div>)}
+  </div></div></section>
+</Base>

@@ -1,0 +1,32 @@
+:root{
+  --black:#050505; --charcoal:#121314; --graphite:#26282b; --line:#34373b;
+  --silver:#b8bbbf; --steel:#dcdee0; --white:#f4f4f2; --red:#8a1c20; --red-hi:#b3262c;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;
+  --max:1240px; --pad:clamp(1.25rem,4vw,3rem);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--silver);font:400 1.0625rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);color:var(--white);font-weight:400;line-height:1.08;letter-spacing:-.01em}
+h1{font-size:clamp(2.75rem,7vw,6rem)} h2{font-size:clamp(2rem,4vw,3.25rem)} h3{font-size:1.5rem}
+p{max-width:62ch} a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.section{padding:clamp(4rem,9vw,8rem) 0;border-top:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--red-hi);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--white);color:var(--black);padding:.75rem 1rem;z-index:100}
+.skip:focus{left:0}
+.btn{display:inline-block;padding:.95rem 1.7rem;border:1px solid var(--silver);color:var(--white);text-decoration:none;font-weight:500;transition:background .2s,border-color .2s}
+.btn:hover{background:var(--red);border-color:var(--red)}
+.metal{background:
+  repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,rgba(0,0,0,.08) 1px 3px),
+  linear-gradient(90deg,#55585c 0%,#a9acb0 22%,#d6d8da 38%,#8a8d91 60%,#c4c6c9 82%,#6c6f73 100%)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.btn{background:transparent}
+.btn.sm{padding:.55rem 1.1rem;font-size:.9rem}
+.page-hd{padding:clamp(4rem,9vw,8rem) 0 clamp(3rem,6vw,5rem)}
+.page-hd p{margin-top:1.5rem;font-size:1.2rem;color:var(--steel)}
+.prose p+p{margin-top:1rem}
+.rows{border-top:1px solid var(--line)}
+.rows>div{display:grid;grid-template-columns:1fr 1.6fr;gap:3rem;padding:2rem 0;border-bottom:1px solid var(--line)}
+@media (max-width:760px){.rows>div{grid-template-columns:1fr;gap:.75rem}}

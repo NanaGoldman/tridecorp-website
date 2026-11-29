@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, arms } from '../data/site';
+---
+<Base>
+  <section class="hero">
+    <svg class="rings" viewBox="0 0 800 800" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><circle cx="400" cy="400" r="380"/><circle cx="400" cy="400" r="250"/><circle cx="400" cy="400" r="110"/><path d="M0 400H800"/></svg>
+    <div class="wrap copy">
+      <h1>Three arms. One long-term vision.</h1>
+      <p class="lead">TRIDE Corporation is the parent of a technology business, an investment business and a charitable foundation, built to grow together over decades.</p>
+      <p class="tag">{site.tagline}</p>
+      <p class="cta"><a class="btn" href="/business">Our business</a></p>
+    </div>
+  </section>
+  <section class="section" id="overview">
+    <div class="wrap two">
+      <h2>The corporation</h2>
+      <div>
+        <p>TRIDE Corporation is structured as a parent company with three distinct business arms. Each has its own purpose and leadership focus, and each supports the group’s long-term direction.</p>
+        <p style="margin-top:1rem">The group is in its early stage of development. The arms below describe its intended scope and strategy, and are introduced as they become operational.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="arms">
+    <div class="wrap">
+      <h2>Our business arms</h2>
+      <div class="arms">
+        {arms.map(a => (
+          <article>
+            <h3>{a.name}</h3><p>{a.text}</p>
+            {a.live && <a href={a.href}>Learn more</a>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section" id="vision">
+    <div class="wrap two">
+      <h2>Strategic vision</h2>
+      <p>To build a respected global enterprise by combining technological capability, disciplined capital allocation and a lasting commitment to the communities in which we operate.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .hero{position:relative;overflow:hidden;min-height:min(86vh,760px);display:flex;align-items:center;padding:6rem 0;
+    background:linear-gradient(90deg,rgba(5,5,5,.96),rgba(5,5,5,.7)),var(--hero-image,none) center/cover,var(--charcoal);--hero-image:url('/images/hero.jpg')}
+  .rings{position:absolute;right:-12%;top:50%;width:min(80vw,820px);transform:translateY(-50%);color:var(--silver);opacity:.18}
+  .copy{position:relative}.hero h1{max-width:14ch;font-weight:300}
+  .lead{font-size:1.25rem;margin-top:1.75rem;color:var(--steel)}
+  .tag{margin-top:2.25rem;font-family:var(--serif);font-size:1.125rem;border-left:2px solid var(--red);padding-left:1rem}
+  .cta{margin-top:2.5rem}
+  .two{display:grid;grid-template-columns:1fr 1.4fr;gap:3rem}
+  .arms{display:grid;grid-template-columns:repeat(3,1fr);margin-top:3rem;border:1px solid var(--line)}
+  .arms article{padding:2.25rem;border-right:1px solid var(--line)}.arms article:last-child{border-right:0}
+  .arms h3{margin-bottom:1rem}.arms a{display:inline-block;margin-top:1.25rem;color:var(--white)}
+  @media (max-width:900px){.two{grid-template-columns:1fr}.arms{grid-template-columns:1fr}
+    .arms article{border-right:0;border-bottom:1px solid var(--line)}.arms article:last-child{border-bottom:0}}
+</style>

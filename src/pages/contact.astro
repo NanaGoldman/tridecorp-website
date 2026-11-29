@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+const email = import.meta.env.PUBLIC_CONTACT_EMAIL ?? '';
+---
+<Base title="Contact" description="Contact TRIDE Corporation.">
+  <section class="page-hd"><div class="wrap"><h1>Contact</h1><p>Send us a message and we will respond by email.</p></div></section>
+  <section class="section"><div class="wrap">
+    {email ? (
+    <form id="f" novalidate data-to={email}>
+      <label for="n">Name</label><input id="n" required autocomplete="name"><p class="err" id="en"></p>
+      <label for="e">Email</label><input id="e" type="email" required autocomplete="email"><p class="err" id="ee"></p>
+      <label for="m">Message</label><textarea id="m" rows="6" required minlength="10"></textarea><p class="err" id="em"></p>
+      <button class="btn" type="submit">Send message</button>
+      <p id="ok" role="status"></p>
+    </form>
+    ) : <p>Set <code>PUBLIC_CONTACT_EMAIL</code> in your environment to enable the contact form (see README).</p>}
+  </div></section>
+</Base>
+<script>
+  const f = document.getElementById('f') as HTMLFormElement | null;
+  f?.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const v = (id: string) => (document.getElementById(id) as HTMLInputElement).value.trim();
+    const set = (id: string, t: string) => (document.getElementById(id)!.textContent = t);
+    const n = v('n'), e = v('e'), m = v('m');
+    set('en', n ? '' : 'Enter your name.');
+    set('ee', /^\S+@\S+\.\S+$/.test(e) ? '' : 'Enter a valid email address.');
+    set('em', m.length >= 10 ? '' : 'Write at least 10 characters.');
+    if (!n || !/^\S+@\S+\.\S+$/.test(e) || m.length < 10) return;
+    const body = encodeURIComponent(`${m}\n\nFrom: ${n} <${e}>`);
+    window.location.href = `mailto:${f.dataset.to}?subject=${encodeURIComponent('Website enquiry from ' + n)}&body=${body}`;
+    set('ok', 'Your email app should open with the message ready to send.');
+  });
+</script>
+<style>
+  form{max-width:560px}label{display:block;color:var(--white);margin-top:1.25rem}
+  input,textarea{width:100%;margin-top:.4rem;padding:.8rem;background:var(--charcoal);border:1px solid var(--line);color:var(--white);font:inherit}
+  input:focus,textarea:focus{border-color:var(--red-hi)}
+  .err{color:#e07a7e;font-size:.9rem;min-height:1.2em}button{margin-top:1.5rem;cursor:pointer}#ok{margin-top:1rem;color:var(--steel)}
+</style>

@@ -1,0 +1,20 @@
+---
+import { site, arms, pages } from '../data/site';
+---
+<footer>
+  <div class="wrap grid">
+    <div><p class="b">{site.short}</p><p class="s">{site.tagline}</p></div>
+    <div><p class="h">Business arms</p>{arms.map(a => <p>{a.live ? <a href={a.href}>{a.name}</a> : a.name}</p>)}</div>
+    <div><p class="h">Corporation</p>{pages.filter(p => p.live).map(p => <p><a href={p.href}>{p.label}</a></p>)}</div>
+  </div>
+  <div class="wrap legal">© {new Date().getFullYear()} {site.name}. All rights reserved.</div>
+</footer>
+<style>
+  footer{border-top:1px solid var(--line);background:var(--charcoal);padding-top:4rem}
+  .grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;padding-bottom:3rem}
+  .b{color:var(--white);letter-spacing:.18em;font-weight:500}.s{font-family:var(--serif);margin-top:.75rem;max-width:28ch}
+  .h{color:var(--white);margin-bottom:.5rem}.grid p{font-size:.95rem}
+  a{text-decoration:none}a:hover{color:var(--white)}
+  .legal{border-top:1px solid var(--line);padding-top:1.5rem;padding-bottom:2rem;font-size:.85rem}
+  @media (max-width:760px){.grid{grid-template-columns:1fr}}
+</style>

@@ -1,0 +1,39 @@
+---
+import { site, pages } from '../data/site';
+const items = pages.filter(p => p.live);
+---
+<header class="hd">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label={`${site.name} home`}>TRIDE<span> CORP</span></a>
+    {items.length > 0 && <button class="menu" aria-expanded="false" aria-controls="nav" id="menu">Menu</button>}
+    <nav id="nav" aria-label="Primary">
+      {items.map(p => <a href={p.href} class={p.label==='Contact'?'cta':''}>{p.label}</a>)}
+    </nav>
+  </div>
+</header>
+<script>
+  const b = document.getElementById('menu'), n = document.getElementById('nav');
+  b?.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') === 'true';
+    b.setAttribute('aria-expanded', String(!open));
+    n?.classList.toggle('open', !open);
+  });
+</script>
+<style>
+  .hd{position:sticky;top:0;z-index:50;background:rgba(5,5,5,.94);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:4.5rem}
+  .brand{font:500 1.25rem var(--sans);letter-spacing:.18em;color:var(--white);text-decoration:none}
+  .brand span{color:var(--silver);font-weight:400}
+  nav{display:flex;gap:2rem}
+  nav a{text-decoration:none;font-size:.95rem;padding:.25rem 0;border-bottom:1px solid transparent}
+  nav a:hover{color:var(--white);border-color:var(--red-hi)}
+  nav a.cta{border:1px solid var(--silver);padding:.4rem 1.1rem;color:var(--white)}
+  nav a.cta:hover{background:var(--red);border-color:var(--red)}
+  .menu{display:none;background:none;border:1px solid var(--line);color:var(--white);padding:.5rem 1rem;font:inherit}
+  @media (max-width:820px){
+    .menu{display:block}
+    nav{display:none;position:absolute;top:4.5rem;left:0;right:0;flex-direction:column;gap:0;background:var(--black);border-bottom:1px solid var(--line)}
+    nav.open{display:flex}
+    nav a{padding:1rem var(--pad);border-top:1px solid var(--line)}
+  }
+</style>
